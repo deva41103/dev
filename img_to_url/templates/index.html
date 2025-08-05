@@ -1,0 +1,20 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image to URL Converter</title>
+</head>
+<body>
+    <h1>Upload an Image</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <input type="submit" value="Upload">
+    </form>
+
+    {% if image_url %}
+        <h2>Image Uploaded!</h2>
+        <img src="{{ image_url }}" alt="Uploaded Image" width="300">
+        <p><strong>Image URL:</strong> <a href="{{ image_url }}" target="_blank">{{ image_url }}</a></p>
+    {% endif %}
+</body>
+</html>
